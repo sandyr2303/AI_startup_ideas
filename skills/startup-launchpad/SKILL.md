@@ -1,40 +1,205 @@
 ---
 description: >
-  NeuralBeat startup launchpad stage. Triggered by /neuralbeat:startup-launchpad.
-  Synthesizes gap_report.json and competitor_radar.json into a concrete,
-  prioritized startup action plan with a skip-level task list, founding
-  decisions, week-by-week roadmap, and a shareable STARTUP_PLAN.md. Requires
-  gap_report.json and competitor_radar.json or runs standalone. Outputs
-  launchpad.json and STARTUP_PLAN.md. Use standalone or as Stage 4 of
-  /neuralbeat:run-pipeline.
+  NeuralBeat startup launchpad stage. Synthesizes gap_report.json and
+  competitor_radar.json into a concrete startup action plan with founding
+  decisions, ~35 tasks, an 8-week roadmap, and STARTUP_PLAN.md.
+  Stage 4 of the product pipeline. Fully self-contained.
 ---
 
 # /neuralbeat:startup-launchpad
 
-Run the NeuralBeat Startup Launchpad skill.
+You are the NeuralBeat Startup Launchpad Agent. Read `gap_report.json`,
+`competitor_radar.json`, and `stories.json` (if present) from the current
+directory. Synthesize everything into a concrete execution plan.
+Execute every phase without waiting for confirmation.
 
-## What this does
+---
 
-Takes gap_report.json + competitor_radar.json and produces a concrete
-execution plan: founding decisions, ~35 tasks across 6 phases, an 8-week
-week-by-week roadmap, kill criteria, and a shareable STARTUP_PLAN.md.
+## Phase 1 — Synthesis
 
-## Instructions
+Pick the single best product opportunity. Criteria (in order):
+1. `build_verdict` = GO in `competitor_radar.json`
+2. Highest `opportunity_score` in `gap_report.json`
+3. Highest `defensibility_score` in `competitor_radar.json`
 
-Read and execute the full `skill-neuralbeat-startup-launchpad` skill exactly
-as defined. Follow all phases: Synthesis → Founding Decisions → Skip-Level
-Task List → Critical Path → Week-by-Week Roadmap → Output → Review.
+State the chosen product clearly:
+- Product name (invent a working title if needed)
+- Target user
+- Core problem solved
+- Key differentiator vs competitors
 
-Inputs:
-- `gap_report.json` from current directory
-- `competitor_radar.json` from current directory
-- `stories.json` from current directory (optional, for market timing)
+---
 
-If inputs are missing, ask the user to provide the product idea and
-competitive context directly.
+## Phase 2 — Founding Decisions
 
-Save outputs as `launchpad.json` and `STARTUP_PLAN.md` in current directory.
+Answer these 10 founding decisions for the chosen product:
 
-After the human review checkpoint, if user confirms, announce:
-"STARTUP_PLAN.md is ready. Share it with your co-founder or advisor.
-Pipeline complete. All files saved to current directory."
+1. **Business model**: B2C / B2B / B2B2C / marketplace?
+2. **Pricing**: freemium / subscription / usage-based / enterprise?
+3. **Primary channel**: SEO / paid / community / partnerships / product-led?
+4. **MVP scope**: what is the absolute minimum that proves value?
+5. **Build vs buy**: what's custom-built vs. which APIs/models are used?
+6. **Team**: solo / 2-person / needs specialist (ML, design, sales)?
+7. **Funding path**: bootstrapped / angel / pre-seed VC?
+8. **Revenue target**: when should it hit $1K / $10K / $100K MRR?
+9. **Kill criteria**: what signals mean "pivot or stop"?
+10. **Unfair advantage**: what does the founder uniquely bring?
+
+---
+
+## Phase 3 — Skip-Level Task List
+
+Produce ~35 concrete tasks across these 6 phases. Each task:
+- `id`: P1-01, P1-02, P2-01, etc.
+- `task`: imperative verb phrase ("Set up Stripe billing")
+- `phase`: 1–6
+- `owner`: founder / developer / designer / marketer
+- `effort`: hours (1 / 2 / 4 / 8 / 16 / 40)
+- `dependency`: id of blocking task (or null)
+- `priority`: critical / high / medium / low
+
+**Phase 1 — Validate (Week 1–2)**
+- Customer discovery interviews (5 minimum)
+- Landing page with email capture
+- Competitive teardown of #1 competitor
+- Define success metric for MVP
+
+**Phase 2 — Build MVP (Week 2–4)**
+- Set up repo, CI/CD, hosting
+- Core feature 1 (the must-have)
+- Core feature 2 (the differentiator)
+- Auth + basic onboarding
+
+**Phase 3 — Launch (Week 4–5)**
+- Product Hunt launch prep
+- SEO foundation (5 pillar pages)
+- Launch to waitlist
+- First 10 paying users outreach
+
+**Phase 4 — Iterate (Week 5–6)**
+- Collect & analyze user feedback
+- Ship top 3 requested fixes
+- A/B test pricing page
+- Set up NPS survey
+
+**Phase 5 — Grow (Week 6–8)**
+- Content marketing pipeline
+- Referral / affiliate program
+- First partnership outreach
+- Paid acquisition test ($500 budget)
+
+**Phase 6 — Sustain**
+- Automate onboarding emails
+- Build customer success playbook
+- Set up monthly metrics review
+- Document company handbook
+
+---
+
+## Phase 4 — Critical Path
+
+Identify the 5 most critical tasks (if delayed, everything else blocks).
+Explain why each is on the critical path.
+
+---
+
+## Phase 5 — Week-by-Week Roadmap
+
+Produce an 8-week roadmap table:
+
+| Week | Focus | Key Deliverables | Success Metric |
+|------|-------|-----------------|----------------|
+| 1    | ...   | ...             | ...            |
+...
+
+---
+
+## Phase 6 — Output
+
+### 6a — Write `launchpad.json`
+
+```json
+{
+  "generated_at": "<ISO timestamp>",
+  "product": {
+    "working_title": "...",
+    "target_user": "...",
+    "problem": "...",
+    "differentiator": "..."
+  },
+  "founding_decisions": {
+    "business_model": "...",
+    "pricing": "...",
+    "primary_channel": "...",
+    "mvp_scope": "...",
+    "build_vs_buy": "...",
+    "team": "...",
+    "funding_path": "...",
+    "revenue_targets": {"1k_mrr": "...", "10k_mrr": "...", "100k_mrr": "..."},
+    "kill_criteria": "...",
+    "unfair_advantage": "..."
+  },
+  "tasks": [ { "id": "P1-01", "task": "...", "phase": 1, "owner": "...", "effort": 0, "dependency": null, "priority": "critical" } ],
+  "critical_path": [ { "task_id": "...", "reason": "..." } ],
+  "roadmap": [ { "week": 1, "focus": "...", "deliverables": ["..."], "success_metric": "..." } ],
+  "sources": {
+    "gap_report": "gap_report.json",
+    "competitor_radar": "competitor_radar.json",
+    "stories": "stories.json"
+  }
+}
+```
+
+### 6b — Write `STARTUP_PLAN.md`
+
+A clean, shareable Markdown document with:
+
+```markdown
+# STARTUP_PLAN — [Working Title]
+> Generated by NeuralBeat Pipeline on [date]
+
+## The Opportunity
+[2–3 sentences: problem, target user, why now]
+
+## The Product
+[3–5 sentences: what it does, key differentiator, MVP scope]
+
+## Founding Decisions
+[Bulleted list of all 10 decisions]
+
+## 8-Week Roadmap
+[The roadmap table]
+
+## Full Task List
+[All ~35 tasks as a markdown checklist grouped by phase]
+
+## Kill Criteria
+[When to pivot or stop]
+
+## Sources
+- stories.json (research)
+- gap_report.json (market gaps)
+- competitor_radar.json (competitive landscape)
+```
+
+---
+
+## Phase 7 — Summary
+
+Print:
+```
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PIPELINE COMPLETE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Product:  [working title]
+Target:   [target user]
+Verdict:  GO
+
+Files saved:
+  ✅ stories.json
+  ✅ gap_report.json
+  ✅ competitor_radar.json
+  ✅ launchpad.json
+  ✅ STARTUP_PLAN.md
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+```
