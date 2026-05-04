@@ -1,0 +1,12 @@
+{
+  "name": "neuralbeat",
+  "description": "NeuralBeat full pipeline — AI news research, gap analysis, competitive intelligence, and startup planning. Run the full workflow with /neuralbeat:run-pipeline.",
+  "version": "1.0.0",
+  "author": {
+    "name": "NeuralBeat",
+    "url": "https://neuralbeat.co"
+  },
+  "skills": "skills/",
+  "agents": "agents/",
+  "hooks": "hooks/hooks.json"
+}
